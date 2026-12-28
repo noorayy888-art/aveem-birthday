@@ -3,138 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, Aveem</title>
+  <title>Happy Birthday, Aveem!</title>
   <style>
-    :root {
-      --bg-dark: #140f1d;
-      --lilac: #c8a2ff;
-      --lavender: #e5d4ff;
-      --card-bg: rgba(34, 24, 52, 0.72);
-      --border: rgba(229, 212, 255, 0.28);
-      --text: #f7f2ff;
-      --muted: #d8c8f5;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      font-family: "Segoe UI", system-ui, sans-serif;
-      color: var(--text);
-      background:
-        linear-gradient(160deg, rgba(24, 15, 40, 0.78), rgba(66, 39, 107, 0.68)),
-        url("photo.jpg") center / cover no-repeat fixed;
+      background: linear-gradient(160deg, #f3ecfa 0%, #e7ddf5 100%);
       display: flex;
+      align-items: center;
       justify-content: center;
-      align-items: flex-start;
-      padding: 36px 18px 80px;
-      overflow-x: hidden;
-      position: relative;
-    }
-    #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
-    .hearts-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
-    .heart { position: absolute; bottom: -40px; color: rgba(229, 212, 255, 0.55); animation: floatUp linear infinite; user-select: none; }
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(0.85) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.85; }
-      85% { opacity: 0.75; }
-      100% { transform: translateY(-110vh) scale(1.2) rotate(18deg); opacity: 0; }
+      padding: 20px;
+      font-family: system-ui, -apple-system, sans-serif;
     }
     .card {
-      position: relative; z-index: 5; width: 100%; max-width: 700px;
-      background: var(--card-bg); backdrop-filter: blur(14px);
-      border: 1px solid var(--border); border-radius: 26px;
-      padding: 34px 26px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #ffffff url("photo.jpg") center / cover no-repeat;
+      box-shadow: 0 22px 55px rgba(52, 31, 88, 0.18);
     }
-    .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(200, 162, 255, 0.18); border: 1px solid rgba(229, 212, 255, 0.35); color: var(--lavender); font-size: 0.85rem; margin-bottom: 14px; }
-    h1 { font-size: clamp(1.8rem, 4.5vw, 2.7rem); line-height: 1.2; color: #fff; text-shadow: 0 0 24px rgba(200, 162, 255, 0.45); margin-bottom: 20px; }
-    .letter p { font-size: 1.03rem; line-height: 1.82; color: var(--text); margin-bottom: 16px; white-space: pre-line; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-    button { cursor: pointer; border: none; border-radius: 999px; padding: 13px 22px; font-size: 0.98rem; font-weight: 600; }
-    .btn-primary { background: linear-gradient(135deg, #c8a2ff, #9b6bff); color: #160e24; }
-    .btn-secondary { background: rgba(255, 255, 255, 0.12); color: var(--lavender); border: 1px solid var(--border); }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(12, 8, 20, 0.72); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 30; }
-    .modal-backdrop.open { display: flex; }
-    .modal { width: 100%; max-width: 440px; background: linear-gradient(160deg, #2b1d44, #1b122b); border: 1px solid rgba(229, 212, 255, 0.4); border-radius: 24px; padding: 30px 24px; text-align: center; }
-    .modal h2 { font-size: 1.55rem; line-height: 1.45; color: var(--lavender); margin-bottom: 18px; }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.84) 0%,
+        rgba(247, 242, 255, 0.90) 38%,
+        rgba(255, 255, 255, 0.95) 100%
+      );
+      z-index: 1;
+    }
+    .content {
+      position: relative;
+      z-index: 2;
+      padding: 32px 26px;
+      color: #241936;
+      line-height: 1.72;
+      font-size: 15.5px;
+    }
+    h1 {
+      font-size: 25px;
+      margin-bottom: 18px;
+      text-align: center;
+      color: #4b2882;
+    }
+    p {
+      margin-bottom: 14px;
+    }
+    .signoff {
+      margin-top: 18px;
+      font-weight: 600;
+      color: #3d1f6b;
+    }
+    .noor-note {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(75, 40, 130, 0.2);
+      text-align: center;
+      font-weight: 600;
+      color: #4b2882;
+    }
+    button {
+      margin-top: 14px;
+      width: 100%;
+      border: 0;
+      background: #673ab7;
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <div class="hearts-layer" id="hearts-layer"></div>
-  <canvas id="confetti-canvas"></canvas>
-  <main class="card">
-    <span class="badge">Lilac Memories • Forever &amp; Always</span>
-    <h1>???? HAPPY BIRTHDAY, AVEEM! ????</h1>
-    <div class="letter">
-      <p>First of all, I just want to tell you how much I love you. I love you more than words could ever express. Sometimes I have so much in my heart, but I genuinely don't know how to put all those feelings into words. All I know is that I love you endlessly. ????</p>
-      <p>I wish that in every lifetime written for us, we always find each other, stay together, and keep loving each other just like we do today. I want us to grow together, forgive each other's little mistakes, understand each other, and build a beautiful and secure future together. ?????</p>
-      <p>I genuinely want to see you become a successful man. I want you to achieve every single thing you've ever dreamed of. Your happiness, success, and achievements mean so much to me, and I pray that Allah blesses you with everything your heart desires. ????</p>
-      <p>You know, I am always thankful for that very first day when you texted me. I can't explain how happy I feel that I replied to that message. Sometimes I think about it and feel so lucky that one little conversation brought someone so special into my life. ????</p>
-      <p>I want us to stay together forever, InshaAllah. Not only during the happy days but especially during the difficult ones. I want us to be each other's strength, support, and comfort. I want us to celebrate every little achievement together, face every challenge together, and never stop choosing each other. ????</p>
-      <p>And honestly, I'm just as excited about your birthday as I am about my own. It literally feels like I get to celebrate my birthday twice a year: once in June and once in January, because your happiness feels like my happiness too. ??????</p>
-      <p>I don't know how else to explain what's in my heart, but PLEASE KNOW THAT I LOVE YOU SO, SO MUCH. More than I can ever express through words. ??</p>
-      <p>May Allah bless you with endless happiness, success, good health, and everything you've ever wished for. May Allah fulfil all your dreams and keep us together, loving and supporting each other, in every phase of life. Ameen Sum Ameen. ??????</p>
-      <p>HAPPY BIRTHDAY ONCE AGAIN, AVEEM! ????</p>
-      <p>Lots of love, endless kisses, and a lifetime of happiness together. ????</p>
-      <p>I LOVE YOU, I LOVE YOU, I LOVE YOU SO MUCH! ????</p>
-    </div>
-    <div class="actions">
-      <button class="btn-primary" id="open-surprise">Open Surprise ?</button>
-      <button class="btn-secondary" id="burst-confetti">Celebrate Again ??</button>
-    </div>
-  </main>
-  <div class="modal-backdrop" id="surprise-modal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <h2>Happy Birthday Noor k Aveem??????</h2>
-      <button class="btn-primary" id="close-surprise">Close ??</button>
+  <div class="card">
+    <div class="content">
+      <h1>&#127874;&#10084;&#65039; HAPPY BIRTHDAY, AVEEM! &#10084;&#65039;&#129728;</h1>
+
+      <p>First of all, I just want to tell you how much I love you. I love you more than words could ever express. Sometimes I have so much in my heart, but I genuinely don't know how to put all those feelings into words. All I know is that I love you endlessly. &#129401;&#10084;&#65039;</p>
+
+      <p>I wish that in every lifetime written for us, we always find each other, stay together, and keep loving each other just like we do today. I want us to grow together, forgive each other's little mistakes, understand each other, and build a beautiful and secure future together. &#129782;&#127995;&#10024;</p>
+
+      <p>I genuinely want to see you become a successful man. I want you to achieve every single thing you've ever dreamed of. Your happiness, success, and achievements mean so much to me, and I pray that Allah blesses you with everything your heart desires. &#129293;&#127757;</p>
+
+      <p>You know, I am always thankful for that very first day when you texted me. I can't explain how happy I feel that I replied to that message. Sometimes I think about it and feel so lucky that one little conversation brought someone so special into my life. &#129401;&#10084;&#65039;</p>
+
+      <p>I want us to stay together forever, InshaAllah. Not only during the happy days but especially during the difficult ones. I want us to be each other's strength, support, and comfort. I want us to celebrate every little achievement together, face every challenge together, and never stop choosing each other. &#9854;&#65039;&#129293;</p>
+
+      <p>And honestly, I'm just as excited about your birthday as I am about my own. It literally feels like I get to celebrate my birthday twice a year: once in June and once in January, because your happiness feels like my happiness too. &#128557;&#127872;&#10084;&#65039;</p>
+
+      <p>I don't know how else to explain what's in my heart, but PLEASE KNOW THAT I LOVE YOU SO, SO MUCH. More than I can ever express through words. &#10084;&#65039;</p>
+
+      <p>May Allah bless you with endless happiness, success, good health, and everything you've ever wished for. May Allah fulfil all your dreams and keep us together, loving and supporting each other, in every phase of life. Ameen Sum Ameen. &#129330;&#127995;&#10084;&#65039;</p>
+
+      <p class="signoff">HAPPY BIRTHDAY ONCE AGAIN, AVEEM! &#129395;&#128151;</p>
+
+      <p>Lots of love, endless kisses, and a lifetime of happiness together. &#128139;&#129730;</p>
+
+      <p class="signoff">I LOVE YOU, I LOVE YOU, I LOVE YOU SO MUCH! &#10084;&#65039;&#9854;&#65039;</p>
+
+      <p class="noor-note">Happy Birthday Noor k Aveem&#127769;&#9854;&#65039;</p>
+
+      <button type="button" onclick="alert('Happy Birthday Aveem! \uD83C\uDF82\uD83E\uDD0D')">
+        Open Surprise
+      </button>
     </div>
   </div>
-<script>
-    const heartsLayer = document.getElementById("hearts-layer");
-    const heartGlyphs = ["??", "??", "?", "????", "??"];
-    for (let i = 0; i < 18; i++) {
-      const span = document.createElement("span");
-      span.className = "heart";
-      span.textContent = heartGlyphs[i % heartGlyphs.length];
-      span.style.left = Math.random() * 100 + "%";
-      span.style.fontSize = 14 + Math.random() * 18 + "px";
-      span.style.animationDuration = 8 + Math.random() * 8 + "s";
-      span.style.animationDelay = Math.random() * 8 + "s";
-      heartsLayer.appendChild(span);
-    }
-    const canvas = document.getElementById("confetti-canvas");
-    const ctx = canvas.getContext("2d");
-    let particles = [];
-    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-    const colors = ["#e5d4ff", "#c8a2ff", "#9b6bff", "#f8e8ff", "#ffffff"];
-    function launchConfetti(count = 130) {
-      for (let i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * canvas.width, y: -20 - Math.random() * 120,
-          w: 6 + Math.random() * 7, h: 4 + Math.random() * 5,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          vx: (Math.random() - 0.5) * 4, vy: 2 + Math.random() * 4.5,
-          rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.2
-        });
-      }
-    }
-    function drawConfetti() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles = particles.filter((p) => p.y < canvas.height + 30);
-      for (const p of particles) {
-        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-        ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
-      }
-      requestAnimationFrame(drawConfetti);
-    }
-    drawConfetti();
-    launchConfetti(110);
-    const modal = document.getElementById("surprise-modal");
-    document.getElementById("open-surprise").addEventListener("click", () => { modal.classList.add("open"); launchConfetti(140); });
-    document.getElementById("close-surprise").addEventListener("click", () => { modal.classList.remove("open"); });
-    document.getElementById("burst-confetti").addEventListener("click", () => { launchConfetti(150); });
-    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
-  </script>
 </body>
 </html>
